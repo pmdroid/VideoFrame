@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Frame</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#25433f,#0e1a1a);color:#f8eedb;font:17px system-ui}
+main{width:min(90vw,430px);padding:32px;border:1px solid #b2966b;outline:4px double #b2966b;outline-offset:6px;margin:32px 0}
+h1{font:42px Georgia;margin:0}
+p,li{color:#c8d4cf;line-height:1.5;overflow-wrap:anywhere}
+input,button{display:block;width:100%;font:inherit;border-radius:8px;padding:12px;margin:8px 0 24px;border:1px solid #738882;color:inherit;background:#122321}
+button{background:#efd4a7;color:#172928;font-weight:600;cursor:pointer;margin-bottom:0}
+button:disabled{opacity:.6}
+progress{width:100%;accent-color:#efd4a7}
+</style>
+<main>
+<h1>Video Frame</h1>
+<p>Send copies to Apple TV. Keep your originals. The TV can clear its cache.</p>
+<form>
+<label>Code on your TV<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required></label>
+<label>MP4, MOV or M4V · up to 2 GiB each<input id="clips" type="file" accept=".mp4,.mov,.m4v" multiple required></label>
+<button>Send to TV</button>
+</form>
+<ol aria-live="polite"></ol>
+<progress hidden max="1"></progress>
+</main>
+<script>
+const form=document.querySelector('form'), list=document.querySelector('ol'), meter=document.querySelector('progress')
+form.onsubmit=async event=>{
+  event.preventDefault()
+  const files=Array.from(form.elements.clips.files), code=form.elements.pin.value
+  list.replaceChildren()
+  for(const field of form.elements) field.disabled=true
+  for(const file of files){
+    const row=list.appendChild(document.createElement('li'))
+    const show=message=>row.textContent=file.name+' — '+message
+    const ext=file.name.split('.').pop().toLowerCase()
+    if(!['mov','mp4','m4v'].includes(ext)||!file.size||file.size>2147483648){show('Check format or size');continue}
+    meter.hidden=false
+    meter.value=0
+    show('Sending…')
+    const ok=await new Promise(resolve=>{
+      const req=new XMLHttpRequest()
+      req.open('POST','/video.'+ext)
+      req.setRequestHeader('X-Frame-Code',code)
+      req.upload.onprogress=e=>{meter.value=e.loaded/file.size;if(e.loaded===file.size)show('Checking video…')}
+      req.onloadend=()=>{show(req.responseText||'Connection lost. Check the TV and code.');resolve(req.status===201)}
+      req.send(file)
+    })
+    if(!ok)break
+  }
+  meter.hidden=true
+  for(const field of form.elements) field.disabled=false
+}
+</script>
+</html>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>Mat Width</string>
+			<key>Key</key>
+			<string>pictureFrame</string>
+			<key>DefaultValue</key>
+			<string>Medium</string>
+			<key>Titles</key>
+			<array>
+				<string>None</string>
+				<string>Narrow</string>
+				<string>Medium</string>
+				<string>Wide</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>None</string>
+				<string>Narrow</string>
+				<string>Medium</string>
+				<string>Wide</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>Mat Color</string>
+			<key>Key</key>
+			<string>matColor</string>
+			<key>DefaultValue</key>
+			<string>Eggshell</string>
+			<key>Titles</key>
+			<array>
+				<string>Eggshell</string>
+				<string>White</string>
+				<string>Sand</string>
+				<string>Sage</string>
+				<string>Slate</string>
+				<string>Charcoal</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>Eggshell</string>
+				<string>White</string>
+				<string>Sand</string>
+				<string>Sage</string>
+				<string>Slate</string>
+				<string>Charcoal</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>Shuffle</string>
+			<key>Key</key>
+			<string>shuffle</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+	</array>
+</dict>
+</plist>

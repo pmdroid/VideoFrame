@@ -1,0 +1,30 @@
+name: VideoFrame
+packages:
+  AMSMB2:
+    url: https://github.com/amosavian/AMSMB2.git
+    exactVersion: 4.0.3
+targets:
+  VideoFrame:
+    type: application
+    platform: tvOS
+    deploymentTarget: "17.0"
+    sources: [Frame]
+    dependencies:
+      - package: AMSMB2
+        embed: true
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Video Frame
+        ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Choose a Photos album to play its videos on this Apple TV. Video Frame never changes your library.
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find shared folders on your network, stream videos and receive browser uploads.
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0
+        CODE_SIGN_STYLE: Automatic
+    scheme: {}
